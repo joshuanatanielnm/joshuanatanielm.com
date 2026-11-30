@@ -4,16 +4,19 @@ import Link from "next/link";
 import { format } from "date-fns";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { NavLink } from "@/components/navigation/nav-link";
+import { PhotoStrip } from "@/components/sections/home/photo-strip";
 import { SpotifyNowPlaying } from "@/components/sections/spotify/now-playing";
 import {
   getAbout,
   getNow,
+  getPhotos,
   getProject,
   getSortedExperience,
 } from "@/server/keystatic";
 import { customMetadata, defaultMetadata } from "@/site.config";
 
 const FEATURED_PROJECTS = 4;
+const STRIP_PHOTOS = 6;
 
 const textLink =
   "text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors duration-150 hover:decoration-brand focus-visible:outline-none focus-visible:decoration-brand";
@@ -92,12 +95,34 @@ function Section({
 }
 
 export default async function Page() {
-  const [about, experiences, projects, now] = await Promise.all([
+  const [about, experiences, projects, now, photos] = await Promise.all([
     getAbout(),
     getSortedExperience(),
     getProject(),
     getNow(),
+    getPhotos(),
   ]);
+
+  // Personal photos for the strip: life and journal shots (not the desk
+  // setup), featured ones first, then newest. Cloudinary serves them resized.
+  const stripPhotos = photos
+    .filter((photo) => photo.entry.imageUrl && photo.entry.category !== "setup")
+    .sort(
+      (a, b) =>
+        Number(b.entry.featured) - Number(a.entry.featured) ||
+        (b.entry.takenDate ?? "").localeCompare(a.entry.takenDate ?? "")
+    )
+    .slice(0, STRIP_PHOTOS)
+    .map((photo) => ({
+      slug: photo.slug,
+      title: photo.entry.title,
+      src: photo.entry.imageUrl!.replace(
+        "/image/upload/",
+        "/image/upload/w_480,q_auto,f_auto/"
+      ),
+      location: photo.entry.location || undefined,
+      year: photo.entry.takenDate?.slice(0, 4),
+    }));
 
   const isOpenToWork = process.env.NEXT_PUBLIC_IS_OPEN_TO_WORK === "true";
   const intro = paragraphsOf(about.homepageTeaser ?? about.professionalSummary);
@@ -363,6 +388,21 @@ export default async function Page() {
           })}
         </ul>
       </Section>
+
+      {stripPhotos.length > 0 ? (
+        <Section
+          id="off-the-clock"
+          label="Off the clock"
+          action={
+            <NavLink href="/photos" className={sectionAction}>
+              All photos
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </NavLink>
+          }
+        >
+          <PhotoStrip photos={stripPhotos} />
+        </Section>
+      ) : null}
 
       {now ? (
         <Section id="now" label="Now">
