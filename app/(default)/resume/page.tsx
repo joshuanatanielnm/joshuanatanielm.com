@@ -12,6 +12,38 @@ export const metadata: Metadata = {
   description: `Resume for ${defaultMetadata.title}`,
 };
 
+/**
+ * Pairs every entry heading (h3) with the line right under it (dates and
+ * location) in one `.entry-head` wrapper, so the two can share a row: title
+ * on the left, dates on the right.
+ */
+function rehypeEntryHeads() {
+  return (tree: any) => {
+    const children: any[] = [];
+    const nodes: any[] = tree.children;
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i];
+      if (node.type === "element" && node.tagName === "h3") {
+        let j = i + 1;
+        while (j < nodes.length && nodes[j].type !== "element") j++;
+        const next = nodes[j];
+        if (next && next.tagName === "p") {
+          children.push({
+            type: "element",
+            tagName: "div",
+            properties: { className: ["entry-head"] },
+            children: [node, next],
+          });
+          i = j;
+          continue;
+        }
+      }
+      children.push(node);
+    }
+    tree.children = children;
+  };
+}
+
 function getResumeMarkdown() {
   const filePath = path.join(process.cwd(), "content", "resume.md");
   return fs.readFileSync(filePath, "utf8");
@@ -29,13 +61,18 @@ export default function ResumePage() {
         <article
           className="
           resume-ats
-          mx-auto max-w-3xl bg-white text-zinc-900 font-serif
-          rounded-lg shadow-sm
+          mx-auto max-w-3xl bg-card text-card-foreground font-sans
+          rounded-[3px] shadow-sheet
           px-8 py-10 sm:px-12 sm:py-14
           print:max-w-none print:border-0 print:rounded-none print:shadow-none
         "
         >
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{markdown}</ReactMarkdown>
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            rehypePlugins={[rehypeEntryHeads]}
+          >
+            {markdown}
+          </ReactMarkdown>
         </article>
       </Reveal>
     </div>
