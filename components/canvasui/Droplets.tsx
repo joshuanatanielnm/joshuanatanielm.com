@@ -43,6 +43,13 @@ export interface DropletsOptions {
   tint?: [number, number, number];
   /** Strength of the tint (0 to 1). */
   tintStrength?: number;
+  /**
+   * Draw the drops as a see-through overlay in every browser, instead of
+   * capturing and refracting the children where HTML-in-canvas is available.
+   * Use it when the component is laid over content it does not wrap: with
+   * nothing to capture, the refracting mode draws nothing at all.
+   */
+  overlay?: boolean;
 }
 
 export interface DropletsElements {
@@ -81,6 +88,7 @@ const DEFAULTS: Required<DropletsOptions> = {
   interactionDistortion: 3,
   tint: [1, 1, 1],
   tintStrength: 0,
+  overlay: false,
 };
 
 type PaintableCanvas = HTMLCanvasElement & {
@@ -361,6 +369,7 @@ export function createDroplets(
   const sourceCtx = source.getContext("2d") as ElementImageContext | null;
   const paintable = source as PaintableCanvas;
   const htmlInCanvas = Boolean(
+    !config.overlay &&
     sourceCtx &&
     typeof sourceCtx.drawElementImage === "function" &&
     typeof paintable.requestPaint === "function",
@@ -772,7 +781,7 @@ export function Droplets({
     supportsHtmlInCanvas,
     () => false,
   );
-  const native = supported && !failed;
+  const native = supported && !failed && !options.overlay;
 
   useEffect(() => {
     const source = sourceRef.current;

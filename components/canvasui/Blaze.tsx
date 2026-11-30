@@ -33,6 +33,12 @@ export interface BlazeOptions {
   sparkColor?: [number, number, number];
   /** Smoke and glow color as [r, g, b] in 0-1 range. */
   smokeColor?: [number, number, number];
+  /**
+   * Draw the fire as a see-through overlay in every browser, instead of
+   * capturing and distorting the children where HTML-in-canvas is available.
+   * Use it when the component is laid over content it does not wrap.
+   */
+  overlay?: boolean;
 }
 
 export interface BlazeElements {
@@ -66,6 +72,7 @@ const DEFAULTS: Required<BlazeOptions> = {
   glow: 1.5,
   sparkColor: [1, 0.4, 0.05],
   smokeColor: [1, 0.43, 0.1],
+  overlay: false,
 };
 
 type PaintableCanvas = HTMLCanvasElement & {
@@ -375,6 +382,7 @@ export function createBlaze(
   const sourceCtx = source.getContext("2d") as ElementImageContext | null;
   const paintable = source as PaintableCanvas;
   const htmlInCanvas = Boolean(
+    !config.overlay &&
     sourceCtx &&
     typeof sourceCtx.drawElementImage === "function" &&
     typeof paintable.requestPaint === "function",
@@ -702,7 +710,7 @@ export function Blaze({ children, className, style, ...options }: BlazeProps) {
     supportsHtmlInCanvas,
     () => false,
   );
-  const native = supported && !failed;
+  const native = supported && !failed && !options.overlay;
 
   useEffect(() => {
     const source = sourceRef.current;
