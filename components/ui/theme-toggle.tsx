@@ -11,7 +11,8 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   useEffect(() => setMounted(true), []);
 
-  const isDark = resolvedTheme === "dark";
+  // Only trust the theme after mount, so server and client markup match.
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
     <button
@@ -23,7 +24,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         className
       )}
     >
-      {mounted && isDark ? (
+      {isDark ? (
         <Sun className="h-[18px] w-[18px]" weight="bold" />
       ) : (
         <Moon className="h-[18px] w-[18px]" weight="bold" />

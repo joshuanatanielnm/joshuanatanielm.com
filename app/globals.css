@@ -39,6 +39,9 @@
     --brand-foreground: 210 40% 98%;
     --brand-muted: 221 70% 94%;
 
+    /* Sidebar surface, a step darker than the page. */
+    --rail: 195 14% 93%;
+
     /* Drafting grid lines (full colors, not HSL triples). */
     --grid-minor: hsl(203 40% 40% / 0.06);
     --grid-major: hsl(203 40% 35% / 0.1);
@@ -50,43 +53,46 @@
   }
 
   .dark {
-    /* Night drafting — deep blue-graphite sheet, brighter ink. */
-    --background: 205 30% 8%;
-    --foreground: 190 20% 92%;
+    /* Default theme. Neutral charcoal, off-white text, one blue accent. */
+    --background: 225 9% 9%;
+    --foreground: 220 12% 92%;
 
-    --card: 205 26% 11%;
-    --card-foreground: 190 20% 92%;
+    --card: 225 9% 11%;
+    --card-foreground: 220 12% 92%;
 
-    --popover: 205 26% 11%;
-    --popover-foreground: 190 20% 92%;
+    --popover: 225 9% 11%;
+    --popover-foreground: 220 12% 92%;
 
-    --primary: 190 20% 92%;
-    --primary-foreground: 205 30% 10%;
+    --primary: 220 12% 92%;
+    --primary-foreground: 225 9% 9%;
 
-    --secondary: 205 20% 15%;
-    --secondary-foreground: 190 20% 92%;
+    --secondary: 225 8% 14%;
+    --secondary-foreground: 220 12% 92%;
 
-    --muted: 205 20% 15%;
-    --muted-foreground: 203 15% 62%;
+    --muted: 225 8% 14%;
+    --muted-foreground: 224 6% 63%;
 
-    --accent: 205 20% 17%;
-    --accent-foreground: 190 20% 92%;
+    --accent: 225 8% 15%;
+    --accent-foreground: 220 12% 92%;
 
     --destructive: 0 62% 45%;
-    --destructive-foreground: 190 20% 92%;
+    --destructive-foreground: 220 12% 92%;
 
-    --border: 205 18% 19%;
-    --input: 205 18% 19%;
+    --border: 225 7% 17%;
+    --input: 225 7% 17%;
     --ring: 213 92% 68%;
 
     --brand: 213 92% 68%;
-    --brand-foreground: 205 30% 8%;
-    --brand-muted: 215 45% 17%;
+    --brand-foreground: 225 9% 9%;
+    --brand-muted: 216 42% 16%;
 
-    --grid-minor: hsl(200 40% 70% / 0.05);
-    --grid-major: hsl(200 40% 75% / 0.08);
+    /* Sidebar surface, a step darker than the page. */
+    --rail: 225 10% 7%;
 
-    --shadow-ink: 205 45% 3%;
+    --grid-minor: hsl(220 10% 70% / 0.04);
+    --grid-major: hsl(220 10% 75% / 0.06);
+
+    --shadow-ink: 225 30% 3%;
   }
 }
 

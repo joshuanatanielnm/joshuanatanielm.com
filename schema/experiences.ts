@@ -31,6 +31,11 @@ export const experienceSchema = collection({
       directory: "public/images/companyLogos",
       publicPath: "/images/companyLogos/",
     }),
+    brandColor: fields.text({
+      label: "Brand colour",
+      description:
+        "Optional hex colour (e.g. #6d4aff). Fills the company's chip on the home page when it is hovered.",
+    }),
     shortDescription: fields.text({
       label: "Short Description",
       description: "The short description of the position",

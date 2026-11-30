@@ -1,13 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/utils/ui";
 import { socialLinks } from "@/app/(default)/links";
 import { NavLink } from "@/components/navigation/nav-link";
 
 export const Footer = () => {
+  // The home page is a single narrow column; the footer lines up with it.
+  const narrow = usePathname() === "/";
   return (
     <footer className="border-t border-border print:hidden">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 sm:flex-row sm:items-end sm:justify-between">
+      <div
+        className={cn(
+          "mx-auto flex flex-col gap-8 py-12 sm:flex-row sm:items-end sm:justify-between",
+          narrow ? "max-w-[760px] px-5 sm:px-6" : "max-w-6xl px-4 sm:px-6"
+        )}
+      >
         <div className="flex flex-col gap-2">
           <p className="font-medium text-sm text-muted-foreground">
             Joshua Manuputty

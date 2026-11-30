@@ -24,11 +24,29 @@ export type SocialLink = {
 export const navLinks: NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
-  { href: "/books", label: "Reading" },
-  { href: "/games", label: "Games" },
   { href: "/photos", label: "Photos" },
   { href: "/setup", label: "Setup" },
   { href: "/resume", label: "Résumé" },
+];
+
+/** Sidebar groups. `navLinks` above stays the flat list of inner pages. */
+export const navGroups: { label: string; links: NavLink[] }[] = [
+  {
+    label: "Pages",
+    links: [
+      { href: "/", label: "Home" },
+      { href: "/about", label: "About" },
+      { href: "/projects", label: "Projects" },
+      { href: "/resume", label: "Résumé" },
+    ],
+  },
+  {
+    label: "Off the clock",
+    links: [
+      { href: "/photos", label: "Photos" },
+      { href: "/setup", label: "Setup" },
+    ],
+  },
 ];
 
 export const socialLinks: SocialLink[] = [

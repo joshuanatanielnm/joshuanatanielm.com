@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { SpotifyLogo } from "@phosphor-icons/react/dist/ssr";
 
 type Track = {
   title: string;
@@ -20,7 +18,7 @@ type NowPlayingResponse = {
 
 function Equalizer() {
   return (
-    <span className="flex h-4 items-end gap-0.5" aria-hidden>
+    <span className="ml-2 inline-flex h-3 items-end gap-0.5" aria-hidden>
       {[0, 1, 2, 3].map((i) => (
         <span key={i} className="eq-bar h-full w-0.5 rounded-full bg-brand" />
       ))}
@@ -28,6 +26,11 @@ function Equalizer() {
   );
 }
 
+/**
+ * The "Listening" line of the home page's Now list. Shows the live or last
+ * played Spotify track, and falls back to the written note when Spotify has
+ * nothing to say.
+ */
 export function SpotifyNowPlaying({ fallbackText }: { fallbackText?: string }) {
   const [data, setData] = useState<NowPlayingResponse | null>(null);
 
@@ -53,53 +56,28 @@ export function SpotifyNowPlaying({ fallbackText }: { fallbackText?: string }) {
   }, []);
 
   const track = data?.track;
-  const label = data?.isPlaying
-    ? "Listening now"
-    : track
-    ? "Last played"
-    : "Listening";
+
+  if (!track) {
+    return <>{fallbackText ?? "Nothing right now"}</>;
+  }
 
   return (
-    <div className="flex items-center gap-3 px-5 py-3">
-      {track?.albumImageUrl ? (
-        <Image
-          src={track.albumImageUrl}
-          alt={`${track.title} album art`}
-          width={40}
-          height={40}
-          className="h-10 w-10 shrink-0 rounded-md object-cover"
-          unoptimized
-        />
-      ) : (
-        <SpotifyLogo
-          className="h-4 w-4 shrink-0 text-[#1DB954]"
-          weight="fill"
-        />
-      )}
-
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <dt className="flex items-center gap-1.5 font-medium text-sm text-muted-foreground">
-          {label}
-          {data?.isPlaying ? <Equalizer /> : null}
-        </dt>
-        <dd className="truncate text-sm leading-snug text-foreground">
-          {track ? (
-            <Link
-              href={track.songUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-brand"
-            >
-              <span className="font-medium">{track.title}</span>
-              <span className="text-muted-foreground"> · {track.artist}</span>
-            </Link>
-          ) : (
-            <span className="text-muted-foreground">
-              {fallbackText ?? "Nothing right now"}
-            </span>
-          )}
-        </dd>
-      </div>
-    </div>
+    <>
+      <Link
+        href={track.songUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline decoration-foreground/25 underline-offset-4 transition-colors duration-150 hover:decoration-brand"
+      >
+        {track.title}
+      </Link>
+      <span className="text-muted-foreground"> by {track.artist}</span>
+      {data?.isPlaying ? (
+        <>
+          <Equalizer />
+          <span className="sr-only"> (playing now)</span>
+        </>
+      ) : null}
+    </>
   );
 }

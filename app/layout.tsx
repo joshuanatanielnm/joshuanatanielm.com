@@ -21,7 +21,7 @@ const geistSans = localFont({
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F0F3F4" },
-    { media: "(prefers-color-scheme: dark)", color: "#111a1f" },
+    { media: "(prefers-color-scheme: dark)", color: "#15161a" },
   ],
   width: "device-width",
   initialScale: 1,
