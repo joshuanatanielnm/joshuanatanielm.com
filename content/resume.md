@@ -1,12 +1,12 @@
 # Joshua Manuputty
 
-Senior Frontend Engineer
+Senior Product Engineer, Frontend
 
 joshuanmanuputty@gmail.com | joshuanatanielm.com | linkedin.com/in/joshuanathanielm | github.com/joshuanatanielnm
 
 ## Professional Summary
 
-Passionate frontend developer with a strong focus on crafting performance-driven and aesthetically pleasing user interfaces. I bring extensive experience in the Web3 space, having worked on multiple projects across the Cosmos ecosystem, including integrations with IBC (Inter-Blockchain Communication) protocols. My background also includes building user-facing applications within the Ethereum ecosystem, contributing to the development of decentralized applications (dApps), dashboards, and tooling that enhance the Web3 user experience.
+Product engineer with deep frontend expertise. I take products from idea to launch: scoping work with founders and product teams, modelling content and data, integrating APIs, smart contracts, and third-party services, and shipping fast, polished interfaces. Over five years across agencies, startups, and Web3 protocols in the Cosmos and Ethereum ecosystems, including first-engineer and frontend-lead roles, with a track record of owning features end to end, from product strategy and CMS architecture to performance work and analytics.
 
 ## Skills
 
@@ -20,16 +20,27 @@ Passionate frontend developer with a strong focus on crafting performance-driven
 
 ## Employment History
 
+### Software Engineer, Cosmos Labs
+
+Aug 2026 - Present | Part-time - Remote
+
+Cosmos Labs is the core engineering and growth team behind the Cosmos Stack, Cosmos Hub, and ATOM, and a subsidiary of the Interchain Foundation.
+
+- Built the redesigned blog index and article pages in Next.js/TypeScript from Figma, with faceted category/topic filtering, search, sort, shareable URL state, and accessible mobile filter sheets, adding no new dependencies.
+- Extended the Sanity schema for the new blog (categories, guest posts, author bios, rich-text blocks), wrote the GROQ queries and cache revalidation, and planned an idempotent migration across every language version and draft.
+- Built the IBC → LFDT launch homepage takeover, a full-screen video hero that dissolves into a site-wide campaign bar on a custom requestAnimationFrame timeline, with slow-connection and reduced-motion fallbacks, and cut the mobile clip from 3.3 MB to about 2 MB.
+- Let marketing swap the contact form for a themed HubSpot form straight from Sanity, with UTM capture and a no-deploy rollback, and instrumented GA4 events for shares, filters, search, and campaign interactions.
+
 ### Senior Frontend Developer, Napier Finance
 
-Oct 2025 - Present | Japan - Remote
+Oct 2025 - Dec 2026 | Japan - Remote
 
 Napier is the universal yield infrastructure. With Napier, developers can build their own application-specific yield products and embed those into any use case.
 
+- Led the frontend for Napier's yield-trading app (Next.js, React, TypeScript), shipping the market-page redesign, mobile market and portfolio revamps, light/dark theming, and the limit-order/orderbook UI integrated with new smart-contract releases.
+- Owned the extraction of the production app from a Turborepo monorepo into a dedicated repository, including the codebase cleanup, retirement of legacy trade flows, per-branch feature flags for unreleased features, and the Vercel domain cutover.
+- Cut a 1.5s main-thread freeze on the market page to under 65ms by profiling React Query usage, removing repeated zod parsing from unstable `select` closures, and deferring tab rendering.
 - Integrated Uniswap v4 smart contracts on the frontend, fully leveraging Uniswap v4-specific features such as hooks and advanced routing.
-- Implemented new UI designs and significantly improved the overall user experience across the application.
-- Optimized frontend performance and state management to ensure smooth interactions for high-frequency on-chain operations.
-- Collaborated closely with product and protocol teams to translate complex DeFi concepts into intuitive and user-friendly interfaces.
 
 ### Software Engineer, Freelance
 

@@ -1,0 +1,17 @@
+jobTitle: Software Engineer
+companyName: Cosmos Labs
+companyLogo: /images/companyLogos/software-engineer-cosmos-labs/companyLogo.svg
+shortDescription: >-
+  Part-time. Cosmos Labs is the core engineering and growth team behind the
+  Cosmos Stack, Cosmos Hub, and ATOM, and a subsidiary of the Interchain
+  Foundation.
+startDate: '2026-08-01'
+draft: false
+redirect:
+  discriminant: true
+  value:
+    url: https://cosmos.network
+techStack:
+  - next-js
+  - typescript
+  - sanity-headless-cms

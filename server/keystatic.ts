@@ -23,8 +23,10 @@ export const getSortedExperience = cache(async () => {
   const experiences = await reader.collections.experiences.all();
   // https://github.com/Thinkmill/keystatic/discussions/406
   const sortedExperiences = experiences.sort((a, b) => {
-    const aDate = new Date(a.entry.endDate ?? new Date());
-    const bDate = new Date(b.entry.endDate ?? new Date());
+    // A role with no end date is current, so it sorts above any dated one,
+    // including one whose end date is still in the future.
+    const aDate = a.entry.endDate ? new Date(a.entry.endDate).getTime() : Infinity;
+    const bDate = b.entry.endDate ? new Date(b.entry.endDate).getTime() : Infinity;
     if (aDate < bDate) return 1;
     if (aDate > bDate) return -1;
     return 0;
