@@ -469,6 +469,10 @@
     --resume-text-name: 20pt;
     --resume-text-section: 12pt;
 
+    /* The article's text-card-foreground utility outranks the component
+       color above, so in dark theme the body text would print off-white
+       (Chrome then dulls it to gray). Force the print ink. */
+    color: var(--resume-ink) !important;
     background: #fff !important;
     padding: 0.55in 0.6in !important;
     box-decoration-break: clone;

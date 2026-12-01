@@ -1,6 +1,6 @@
 # Joshua Manuputty
 
-Senior Product Engineer, Frontend
+Senior Frontend Developer
 
 Surabaya, Indonesia · [joshuanmanuputty@gmail.com](mailto:joshuanmanuputty@gmail.com) · [joshuanatanielm.com](https://joshuanatanielm.com) · [linkedin.com/in/joshuanathanielm](https://www.linkedin.com/in/joshuanathanielm) · [github.com/joshuanatanielnm](https://github.com/joshuanatanielnm)
 
@@ -10,7 +10,7 @@ Product engineer with deep frontend expertise. I take products from idea to laun
 
 ## Experience
 
-### Software Engineer at [Cosmos Labs](https://cosmos.network)
+### Frontend Developer at [Cosmos Labs](https://cosmos.network)
 
 Aug 2026 – Present · Part-time, Remote
 
