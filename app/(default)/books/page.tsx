@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { getBooks } from "@/server/keystatic";
 import { BookCard } from "@/components/sections/books/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { StaggerReveal } from "@/components/motion/stagger-reveal";
 import { RevealGroup } from "@/components/motion/reveal-group";
-import { NavigationContentSkeleton } from "@/components/ui/page-skeletons";
 
 export const metadata: Metadata = {
   title: "Reading",
@@ -60,9 +58,9 @@ export default function Page() {
         title="Reading"
         description="A running shelf of what I'm reading and what shaped how I think about building software, plus a few things that have nothing to do with it."
       />
-      <Suspense fallback={<NavigationContentSkeleton />}>
+      <>
         <BooksGrid />
-      </Suspense>
+      </>
     </div>
   );
 }

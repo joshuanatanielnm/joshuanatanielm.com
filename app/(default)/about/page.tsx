@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Suspense } from "react";
 import { getAbout, getLifePhotos } from "@/server/keystatic";
 import { AboutDocument } from "@/components/sections/about/about-document";
 import { LifeGallery } from "@/components/sections/about/life-gallery";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/motion/reveal";
 import type { GalleryPhoto } from "@/components/sections/photos/gallery";
-import { NavigationContentSkeleton } from "@/components/ui/page-skeletons";
 
 export const revalidate = 3600;
 
@@ -30,9 +28,9 @@ export default function Page() {
           title="About me"
           description="The longer version — where I'm from, how I got into building software, and what I'm like away from a codebase."
         />
-        <Suspense fallback={<NavigationContentSkeleton />}>
+        <>
           <AboutPageContent />
-        </Suspense>
+        </>
       </div>
     </>
   );

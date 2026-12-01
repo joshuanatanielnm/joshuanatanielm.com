@@ -1,8 +1,30 @@
 {
   "entries": [
     {
-      "previewUrl": "/assets/projects/entries/0/previewUrl.png",
-      "name": "Napier Finance",
+      "previewUrl": "/assets/projects/entries/0/previewUrl.jpg",
+      "name": "Cosmos Website",
+      "subtitle": "Marketing site for Cosmos — digital asset infrastructure for banks and financial institutions.",
+      "techStack": [
+        "next-js",
+        "typescript",
+        "sanity-headless-cms"
+      ],
+      "tags": [
+        "marketing-site",
+        "web3",
+        "cosmos"
+      ],
+      "link": {
+        "discriminant": true,
+        "value": {
+          "href": "https://cosmos.network/",
+          "label": "Website"
+        }
+      }
+    },
+    {
+      "previewUrl": "/assets/projects/entries/1/previewUrl.png",
+      "name": "Napier Finance App",
       "subtitle": "Universal yield infrastructure — fix, trade, and curate yield on your terms.",
       "techStack": [
         "next-js",
@@ -25,7 +47,29 @@
       }
     },
     {
-      "previewUrl": "/assets/projects/entries/1/previewUrl.png",
+      "previewUrl": "/assets/projects/entries/2/previewUrl.jpg",
+      "name": "Napier Finance Landing Page",
+      "subtitle": "Marketing site for Napier — onchain fixed income and yield markets, from DeFi yield to global fixed income.",
+      "techStack": [
+        "next-js",
+        "typescript",
+        "tailwind-css"
+      ],
+      "tags": [
+        "web3",
+        "ethereum",
+        "marketing-site"
+      ],
+      "link": {
+        "discriminant": true,
+        "value": {
+          "href": "https://napier.finance/",
+          "label": "Website"
+        }
+      }
+    },
+    {
+      "previewUrl": "/assets/projects/entries/3/previewUrl.png",
       "name": "Cognitica AI Chat",
       "subtitle": "AI chat assistant powered by Cognitica — a conversational interface to ask anything.",
       "techStack": [
@@ -36,6 +80,7 @@
         "vercel"
       ],
       "tags": [
+        "ai",
         "personal-project"
       ],
       "link": {
@@ -47,7 +92,7 @@
       }
     },
     {
-      "previewUrl": "/assets/projects/entries/2/previewUrl.png",
+      "previewUrl": "/assets/projects/entries/4/previewUrl.png",
       "name": "Eclipse Fi Launchpad",
       "subtitle": "Revolutionary hub for interchain token launches",
       "techStack": [
@@ -73,7 +118,7 @@
       }
     },
     {
-      "previewUrl": "/assets/projects/entries/3/previewUrl.png",
+      "previewUrl": "/assets/projects/entries/5/previewUrl.png",
       "name": "Neutron Onboarding",
       "subtitle": "A site that helps onboard new users to the Neutron ecosystem",
       "techStack": [
@@ -96,7 +141,7 @@
       }
     },
     {
-      "previewUrl": "/assets/projects/entries/4/previewUrl.png",
+      "previewUrl": "/assets/projects/entries/6/previewUrl.png",
       "name": "Sommelier DeFi Application",
       "subtitle": "Decentralized asset management protocol, built on the Cosmos SDK, with a bridge to high-value EVM networks.",
       "techStack": [
@@ -123,7 +168,7 @@
       }
     },
     {
-      "previewUrl": "/assets/projects/entries/5/previewUrl.png",
+      "previewUrl": "/assets/projects/entries/7/previewUrl.png",
       "name": "Cosmos Explorer",
       "subtitle": "Explorer dashboard for Cosmos-based Blockchains.",
       "techStack": [
@@ -146,7 +191,7 @@
       }
     },
     {
-      "previewUrl": "/assets/projects/entries/6/previewUrl.png",
+      "previewUrl": "/assets/projects/entries/8/previewUrl.png",
       "name": "Sommelier Marketing Site",
       "subtitle": "Marketing site for Sommelier",
       "techStack": [
@@ -170,7 +215,7 @@
       }
     },
     {
-      "previewUrl": "/assets/projects/entries/7/previewUrl.png",
+      "previewUrl": "/assets/projects/entries/9/previewUrl.png",
       "name": "Bloomberg Global Coal Countdown",
       "subtitle": "Data visualization site for tracking coal around the world",
       "techStack": [
@@ -192,7 +237,7 @@
       }
     },
     {
-      "previewUrl": "/assets/projects/entries/8/previewUrl.png",
+      "previewUrl": "/assets/projects/entries/10/previewUrl.png",
       "name": "SurabayaJS",
       "subtitle": "SurabayaJS Community website, SurabayaJS is a user group based in Surabaya, Indonesia",
       "techStack": [

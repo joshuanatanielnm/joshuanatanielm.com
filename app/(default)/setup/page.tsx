@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { getGear, getPhotos } from "@/server/keystatic";
 import { GearList, type GearItem } from "@/components/sections/gear/list";
 import { PhotoGallery, type GalleryPhoto } from "@/components/sections/photos/gallery";
@@ -7,7 +6,6 @@ import { TopTracks } from "@/components/sections/spotify/top-tracks";
 import { Reveal } from "@/components/motion/reveal";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { NavigationContentSkeleton } from "@/components/ui/page-skeletons";
 
 export const metadata: Metadata = {
   title: "Setup",
@@ -79,17 +77,17 @@ export default function Page() {
         description="Where the work happens. A look at my desk and the gear I rely on day to day. Good tools get out of the way and let you focus on the craft."
       />
 
-      <Suspense fallback={<NavigationContentSkeleton />}>
+      <>
         <SetupPhotos />
-      </Suspense>
+      </>
 
-      <Suspense fallback={<NavigationContentSkeleton />}>
+      <>
         <SetupGear />
-      </Suspense>
+      </>
 
-      <Suspense fallback={<NavigationContentSkeleton />}>
+      <>
         <TopTracks />
-      </Suspense>
+      </>
     </div>
   );
 }

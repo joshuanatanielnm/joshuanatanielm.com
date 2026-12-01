@@ -77,6 +77,7 @@ function Section({
   return (
     <section
       id={id}
+      data-enter
       aria-labelledby={`${id}-label`}
       className="scroll-mt-24 border-t border-border py-12"
     >
@@ -272,6 +273,14 @@ export default async function Page() {
           </NavLink>
           <Link href={customMetadata.emailUrl} className={textLink}>
             Email
+          </Link>
+          <Link
+            href={customMetadata.calUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={textLink}
+          >
+            Schedule a call
           </Link>
         </p>
       </header>

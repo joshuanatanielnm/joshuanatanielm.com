@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { Reveal } from "@/components/motion/reveal";
 
 export function PageHeader({
   title,
@@ -13,7 +12,7 @@ export function PageHeader({
   index?: string;
 }) {
   return (
-    <Reveal>
+    <>
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-3">
           {index ? (
@@ -32,6 +31,6 @@ export function PageHeader({
         </div>
         {meta ? <div>{meta}</div> : null}
       </div>
-    </Reveal>
+    </>
   );
 }

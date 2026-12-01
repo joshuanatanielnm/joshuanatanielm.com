@@ -62,9 +62,10 @@ export function NavLink({
     }
 
     event.preventDefault();
-    startNavigation(path);
-    startTransition(() => {
-      router.push(path);
+    startNavigation(path, () => {
+      startTransition(() => {
+        router.push(path);
+      });
     });
   };
 

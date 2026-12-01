@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { getGames } from "@/server/keystatic";
 import { GameCard } from "@/components/sections/games/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { StaggerReveal } from "@/components/motion/stagger-reveal";
 import { RevealGroup } from "@/components/motion/reveal-group";
-import { NavigationContentSkeleton } from "@/components/ui/page-skeletons";
 
 export const metadata: Metadata = {
   title: "Games",
@@ -59,9 +57,9 @@ export default function Page() {
         title="Games"
         description="I think about games the way I think about software: the best ones respect your time and make good design feel effortless. Here's what I've been playing."
       />
-      <Suspense fallback={<NavigationContentSkeleton />}>
+      <>
         <GamesGrid />
-      </Suspense>
+      </>
     </div>
   );
 }

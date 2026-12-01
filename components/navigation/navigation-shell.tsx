@@ -1,96 +1,63 @@
 "use client";
 
 import type { AnimationEvent, ReactNode } from "react";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { RouteSkeleton } from "@/components/navigation/route-skeleton";
 import { useNavigation } from "@/components/navigation/navigation-provider";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { normalizePath } from "@/lib/normalize-path";
 import { cn } from "@/utils/ui";
 
+/**
+ * Wraps the page content and runs the page-to-page transition:
+ *
+ *   click        the current page starts fading out at once
+ *   route ready  the new page is mounted hidden, scrolled to the top
+ *   then         the new page fades in
+ *
+ * The fade-out starts on the click itself, so a navigation always responds
+ * immediately, however long the next page takes to arrive. No skeletons.
+ */
 export function NavigationShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const { phase, targetPath, completeTransition } = useNavigation();
-  const overlayDone = useRef(false);
-  const contentDone = useRef(false);
 
-  const showOverlay = phase === "loading" || phase === "exiting";
   const routeReady =
     Boolean(targetPath) &&
     normalizePath(pathname) === normalizePath(targetPath ?? "");
 
+  // Safety net: finish even if the fade-in's end event is missed.
   useEffect(() => {
-    if (phase !== "exiting") {
-      overlayDone.current = false;
-      contentDone.current = false;
-    }
-  }, [phase]);
-
-  const tryComplete = () => {
     if (phase !== "exiting") return;
-    if (overlayDone.current && contentDone.current) {
-      completeTransition();
-    }
-  };
+    const timer = window.setTimeout(completeTransition, 500);
+    return () => window.clearTimeout(timer);
+  }, [phase, completeTransition]);
 
-  const handleOverlayAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
+  const handleAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget) return;
-    if (phase !== "exiting") return;
-    overlayDone.current = true;
-    tryComplete();
-  };
-
-  const handleContentAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
-    if (event.target !== event.currentTarget) return;
-    if (phase !== "exiting") return;
-    if (event.animationName !== "page-enter") return;
-    contentDone.current = true;
-    tryComplete();
+    if (phase !== "exiting" || event.animationName !== "page-enter") return;
+    completeTransition();
   };
 
   return (
     <main
       id="main-content"
       className="relative flex-1 overflow-x-clip pt-20 lg:pt-0"
-      aria-busy={showOverlay}
+      aria-busy={phase === "loading"}
     >
       <div
         key={pathname}
-        onAnimationEnd={handleContentAnimationEnd}
+        onAnimationEnd={handleAnimationEnd}
         className={cn(
           !reduceMotion &&
             phase === "loading" &&
-            !routeReady &&
-            "motion-safe:scale-[0.992] motion-safe:opacity-[0.42] motion-safe:transition-[transform,opacity] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)]",
-          !reduceMotion &&
-            routeReady &&
-            phase === "loading" &&
-            "nav-content-pre-enter",
+            (routeReady ? "nav-content-pre-enter" : "nav-content-leaving"),
           !reduceMotion && phase === "exiting" && "nav-content-entering"
         )}
       >
         {children}
       </div>
-
-      {showOverlay ? (
-        <div
-          className={cn(
-            "absolute inset-0 z-10 bg-background/95 backdrop-blur-[2px]",
-            !reduceMotion &&
-              phase === "loading" &&
-              "motion-safe:animate-nav-overlay-in",
-            !reduceMotion &&
-              phase === "exiting" &&
-              "motion-safe:animate-nav-overlay-out",
-            reduceMotion && phase === "exiting" && "opacity-0"
-          )}
-          onAnimationEnd={handleOverlayAnimationEnd}
-        >
-          <RouteSkeleton />
-        </div>
-      ) : null}
     </main>
   );
 }

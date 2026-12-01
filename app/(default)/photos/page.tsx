@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { getPhotos } from "@/server/keystatic";
 import { PhotoGallery, type GalleryPhoto } from "@/components/sections/photos/gallery";
 import { PageHeader } from "@/components/ui/page-header";
-import { NavigationContentSkeleton } from "@/components/ui/page-skeletons";
 
 export const metadata: Metadata = {
   title: "Photos",
@@ -47,9 +45,9 @@ export default function Page() {
           title="Photos"
           description="A quiet corner of the site. Photos I've taken around Surabaya and while travelling. No filters, just moments I wanted to keep."
         />
-        <Suspense fallback={<NavigationContentSkeleton />}>
+        <>
           <PhotosGallery />
-        </Suspense>
+        </>
       </div>
     </>
   );

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { ProjectsArchiveGrid } from "@/components/sections/projects/grids";
 import { PageHeader } from "@/components/ui/page-header";
-import { NavigationContentSkeleton } from "@/components/ui/page-skeletons";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -20,9 +18,9 @@ export default function Page() {
         title="Projects"
         description="A fuller archive of what I've shipped: client work, open-source protocols, community sites, and personal experiments."
       />
-      <Suspense fallback={<NavigationContentSkeleton />}>
+      <>
         <ProjectsArchiveGrid />
-      </Suspense>
+      </>
     </div>
   );
 }

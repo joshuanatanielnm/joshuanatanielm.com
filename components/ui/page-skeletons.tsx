@@ -229,19 +229,45 @@ export function NavigationContentSkeleton() {
   );
 }
 
-/** Stable shell used for route transitions and loading states. */
+/** Generic inner page: header, then a two-column block of content. */
 export function NavigationPageSkeleton() {
   return (
     <PageShellSkeleton>
-      <div className="motion-safe:animate-fade-up" style={{ animationDelay: "0ms" }}>
-        <PageHeaderSkeleton />
+      <PageHeaderSkeleton />
+      <NavigationContentSkeleton />
+    </PageShellSkeleton>
+  );
+}
+
+/** Search box, filter chips, result count and the two-column card grid. */
+export function ProjectsBrowserSkeleton() {
+  return (
+    <div className="mt-12">
+      <Skeleton className="h-10 w-full rounded-md" />
+      <div className="mt-4 flex flex-wrap gap-2">
+        {[3.5, 5, 10, 5, 3.5, 8.5, 5.5, 5.5].map((width, index) => (
+          <Skeleton
+            key={index}
+            className="h-[30px] rounded-full"
+            style={{ width: `${width}rem` }}
+          />
+        ))}
       </div>
-      <div
-        className="motion-safe:animate-fade-up"
-        style={{ animationDelay: "80ms" }}
-      >
-        <NavigationContentSkeleton />
+      <Skeleton className="mt-6 h-4 w-24" />
+      <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <MediaCardSkeleton key={index} />
+        ))}
       </div>
+    </div>
+  );
+}
+
+export function ProjectsPageSkeleton() {
+  return (
+    <PageShellSkeleton>
+      <PageHeaderSkeleton />
+      <ProjectsBrowserSkeleton />
     </PageShellSkeleton>
   );
 }
@@ -266,25 +292,47 @@ export function AboutPageSkeleton() {
   );
 }
 
+function HomeRowsSkeleton({ rows }: { rows: number }) {
+  return (
+    <div className="border-t border-border py-12">
+      <Skeleton className="h-3.5 w-28" />
+      <div className="mt-7 space-y-4">
+        {Array.from({ length: rows }).map((_, index) => (
+          <div key={index} className="flex items-center justify-between gap-6">
+            <Skeleton className="h-5 w-full max-w-xs" />
+            <Skeleton className="hidden h-4 w-32 sm:block" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The home page: one narrow column with the intro and its row sections. */
 export function HomePageSkeleton() {
   return (
-    <>
-      <div className="relative overflow-hidden border-b border-border/60">
-        <PageShellSkeleton className="py-16 sm:py-20 lg:py-24">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
-            <div className="space-y-6 lg:col-span-7">
-              <Skeleton className="h-6 w-48 rounded-full" />
-              <Skeleton className="h-16 w-full max-w-lg" />
-              <Skeleton className="h-16 w-full max-w-md" />
-              <Skeleton className="h-5 w-full max-w-md" />
-              <Skeleton className="h-12 w-40 rounded-full" />
-            </div>
-            <Skeleton className="h-[22rem] w-full rounded-lg lg:col-span-5" />
-          </div>
-        </PageShellSkeleton>
+    <div
+      aria-busy="true"
+      aria-live="polite"
+      className="mx-auto w-full max-w-[760px] px-5 sm:px-6"
+    >
+      <span className="sr-only">Loading page…</span>
+      <div className="pb-14 pt-8 sm:pt-14 lg:pt-24">
+        <Skeleton className="mb-6 h-7 w-56 rounded-full" />
+        <Skeleton className="h-10 w-full max-w-xs" />
+        <Skeleton className="mt-3 h-6 w-full max-w-lg" />
+        <div className="mt-9 space-y-3">
+          {Array.from({ length: 8 }).map((_, index) => (
+            <Skeleton
+              key={index}
+              className={cn("h-4 w-full", index % 3 === 2 && "w-2/3")}
+            />
+          ))}
+        </div>
+        <Skeleton className="mt-9 h-5 w-full max-w-sm" />
       </div>
-      <HomeSectionSkeleton />
-      <HomeSectionSkeleton />
-    </>
+      <HomeRowsSkeleton rows={7} />
+      <HomeRowsSkeleton rows={4} />
+    </div>
   );
 }

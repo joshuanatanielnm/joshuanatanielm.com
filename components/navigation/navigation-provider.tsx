@@ -20,7 +20,8 @@ type NavigationContextValue = {
   isPending: boolean;
   targetPath: string | null;
   skipMotion: boolean;
-  startNavigation: (path: string) => void;
+  /** Marks the navigation as started, then runs `navigate` (the router push). */
+  startNavigation: (path: string, navigate: () => void) => void;
   completeTransition: () => void;
 };
 
@@ -56,33 +57,46 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    let cancelled = false;
+    let done = false;
     let raf2 = 0;
 
+    const reveal = () => {
+      if (done) return;
+      done = true;
+      // The new page is rendered but still hidden: start it at the top,
+      // then let it fade in.
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setPhase("exiting");
+    };
+
+    // Two frames, so the hidden state has painted before the fade-in starts.
     const raf1 = window.requestAnimationFrame(() => {
-      raf2 = window.requestAnimationFrame(() => {
-        if (!cancelled) setPhase("exiting");
-      });
+      raf2 = window.requestAnimationFrame(reveal);
     });
+    // Frames can be paused (a background tab, say). Never leave the new page
+    // hidden waiting for one.
+    const timer = window.setTimeout(reveal, 150);
 
     return () => {
-      cancelled = true;
+      done = true;
       window.cancelAnimationFrame(raf1);
       window.cancelAnimationFrame(raf2);
+      window.clearTimeout(timer);
     };
   }, [pathname, targetPath, phase, reduceMotion, completeTransition]);
 
   const startNavigation = useCallback(
-    (path: string) => {
+    (path: string, navigate: () => void) => {
       const next = normalizePath(path);
       if (next === normalizePath(pathname)) return;
 
-      window.scrollTo({ top: 0, behavior: "instant" });
-
+      // Flip to "loading" synchronously so the current page starts fading
+      // out on this very click, before the router has done anything.
       flushSync(() => {
         setTargetPath(next);
         setPhase("loading");
       });
+      navigate();
     },
     [pathname]
   );
