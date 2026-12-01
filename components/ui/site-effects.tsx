@@ -1,13 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Cloud, Drop, Fire, Prohibit } from "@phosphor-icons/react/dist/ssr";
+import {
+  Cloud,
+  Drop,
+  Fire,
+  Prohibit,
+  Snowflake,
+  Waves,
+} from "@phosphor-icons/react/dist/ssr";
 import { SiteBlaze } from "@/components/ui/site-blaze";
 import { SiteClouds } from "@/components/ui/site-clouds";
+import { SiteFrost } from "@/components/ui/site-frost";
 import { SiteRain } from "@/components/ui/site-rain";
+import { SiteRipple } from "@/components/ui/site-ripple";
 import { cn } from "@/utils/ui";
 
-type Effect = "rain" | "blaze" | "clouds" | "off";
+type Effect = "rain" | "blaze" | "clouds" | "frost" | "ripple" | "off";
 
 const STORAGE_KEY = "site-effect";
 
@@ -15,18 +24,18 @@ const OPTIONS = [
   { value: "rain", label: "Rain", Icon: Drop },
   { value: "blaze", label: "Blaze", Icon: Fire },
   { value: "clouds", label: "Clouds", Icon: Cloud },
+  { value: "frost", label: "Frost", Icon: Snowflake },
+  { value: "ripple", label: "Ripple", Icon: Waves },
   { value: "off", label: "No animation", Icon: Prohibit },
 ] as const;
 
 function isEffect(value: unknown): value is Effect {
-  return (
-    value === "rain" || value === "blaze" || value === "clouds" || value === "off"
-  );
+  return OPTIONS.some((option) => option.value === value);
 }
 
 /**
  * The page-wide background animation and the floating switch that picks it:
- * rain, blaze, clouds, or nothing. The choice is remembered per browser.
+ * rain, blaze, clouds, frost, ripple, or nothing. The choice is remembered per browser.
  */
 export function SiteEffects() {
   const [effect, setEffect] = useState<Effect>("rain");
@@ -55,6 +64,8 @@ export function SiteEffects() {
       {effect === "rain" ? <SiteRain /> : null}
       {effect === "blaze" ? <SiteBlaze /> : null}
       {effect === "clouds" ? <SiteClouds /> : null}
+      {effect === "frost" ? <SiteFrost /> : null}
+      {effect === "ripple" ? <SiteRipple /> : null}
 
       <div
         role="radiogroup"
