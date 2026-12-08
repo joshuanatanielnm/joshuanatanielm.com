@@ -6,7 +6,7 @@ Surabaya, Indonesia · [joshuanmanuputty@gmail.com](mailto:joshuanmanuputty@gmai
 
 ## Summary
 
-Product engineer with deep frontend expertise. I take products from idea to launch: scoping work with founders and product teams, modelling content and data, integrating APIs, smart contracts, and third-party services, and shipping fast, polished interfaces. Over five years across agencies, startups, and Web3 protocols in the Cosmos and Ethereum ecosystems, including first-engineer and frontend-lead roles, with a track record of owning features end to end, from product strategy and CMS architecture to performance work and analytics.
+Product engineer with deep frontend expertise. I take products from idea to launch: scoping work with founders and product teams, modelling content and data, integrating APIs, smart contracts, and third-party services, and shipping fast, polished interfaces. Over five years across agencies, startups, and Web3 protocols in the Cosmos and Ethereum ecosystems, including first-engineer and frontend-lead roles, with a track record of owning features end to end, from product strategy and CMS architecture to performance work and analytics. Proficient in AI-assisted development, working with coding agents day to day and structuring repositories so they can deliver reliably.
 
 ## Experience
 
@@ -30,9 +30,9 @@ Oct 2025 – Dec 2026 · Japan, Remote
 Napier is the universal yield infrastructure. With Napier, developers can build their own application-specific yield products and embed those into any use case.
 
 - Led the frontend for Napier's yield-trading app (Next.js, React, TypeScript), shipping the market-page redesign, mobile market and portfolio revamps, light/dark theming, and the limit-order/orderbook UI integrated with new smart-contract releases.
-- Owned the extraction of the production app from a Turborepo monorepo into a dedicated repository, including the codebase cleanup, retirement of legacy trade flows, per-branch feature flags for unreleased features, and the Vercel domain cutover.
 - Cut a 1.5s main-thread freeze on the market page to under 65ms by profiling React Query usage, removing repeated zod parsing from unstable `select` closures, and deferring tab rendering.
 - Integrated Uniswap v4 smart contracts on the frontend, fully leveraging Uniswap v4-specific features such as hooks and advanced routing.
+- Set up the repository as a knowledge base for AI coding agents that grows over time, capturing project conventions and smart-contract knowledge so new features and contract integrations are implemented faster.
 
 Technologies: Next.js, TypeScript, React Query, Wagmi, Zustand, Tailwind CSS
 
@@ -161,6 +161,7 @@ https://bloombergcoalcountdown.com/
 - **Styling:** Tailwind CSS, Chakra UI
 - **Testing:** Jest, Cypress, Detox E2E
 - **Content and data:** Headless CMS, GraphQL
+- **AI:** AI-assisted development, coding agents, agent-ready repository knowledge bases
 
 ## Education
 
