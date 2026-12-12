@@ -4,16 +4,8 @@
       "previewUrl": "/assets/projects/entries/0/previewUrl.jpg",
       "name": "Cosmos Website",
       "subtitle": "Marketing site for Cosmos — digital asset infrastructure for banks and financial institutions.",
-      "techStack": [
-        "next-js",
-        "typescript",
-        "sanity-headless-cms"
-      ],
-      "tags": [
-        "marketing-site",
-        "web3",
-        "cosmos"
-      ],
+      "techStack": ["next-js", "typescript", "sanity-headless-cms"],
+      "tags": ["marketing-site", "web3", "cosmos"],
       "link": {
         "discriminant": true,
         "value": {
@@ -34,10 +26,7 @@
         "zustand",
         "react-query"
       ],
-      "tags": [
-        "web3",
-        "ethereum"
-      ],
+      "tags": ["web3", "ethereum"],
       "link": {
         "discriminant": true,
         "value": {
@@ -50,16 +39,8 @@
       "previewUrl": "/assets/projects/entries/2/previewUrl.jpg",
       "name": "Napier Finance Landing Page",
       "subtitle": "Marketing site for Napier — onchain fixed income and yield markets, from DeFi yield to global fixed income.",
-      "techStack": [
-        "next-js",
-        "typescript",
-        "tailwind-css"
-      ],
-      "tags": [
-        "web3",
-        "ethereum",
-        "marketing-site"
-      ],
+      "techStack": ["next-js", "typescript", "tailwind-css"],
+      "tags": ["web3", "ethereum", "marketing-site"],
       "link": {
         "discriminant": true,
         "value": {
@@ -79,10 +60,7 @@
         "shadcn-ui",
         "vercel"
       ],
-      "tags": [
-        "ai",
-        "personal-project"
-      ],
+      "tags": ["ai", "personal-project"],
       "link": {
         "discriminant": true,
         "value": {
@@ -104,11 +82,7 @@
         "graz",
         "zustand"
       ],
-      "tags": [
-        "web3",
-        "cosmos",
-        "eclipse-fi"
-      ],
+      "tags": ["web3", "cosmos", "eclipse-fi"],
       "link": {
         "discriminant": true,
         "value": {
@@ -121,17 +95,8 @@
       "previewUrl": "/assets/projects/entries/5/previewUrl.png",
       "name": "Neutron Onboarding",
       "subtitle": "A site that helps onboard new users to the Neutron ecosystem",
-      "techStack": [
-        "next-js",
-        "graz",
-        "cosmjs",
-        "skip-widget"
-      ],
-      "tags": [
-        "web3",
-        "eclipse-fi",
-        "cosmos"
-      ],
+      "techStack": ["next-js", "graz", "cosmjs", "skip-widget"],
+      "tags": ["web3", "eclipse-fi", "cosmos"],
       "link": {
         "discriminant": true,
         "value": {
@@ -153,12 +118,7 @@
         "zustand",
         "react-query"
       ],
-      "tags": [
-        "strangelove",
-        "web3",
-        "cosmos",
-        "ethereum"
-      ],
+      "tags": ["strangelove", "web3", "cosmos", "ethereum"],
       "link": {
         "discriminant": true,
         "value": {
@@ -171,17 +131,8 @@
       "previewUrl": "/assets/projects/entries/7/previewUrl.png",
       "name": "Cosmos Explorer",
       "subtitle": "Explorer dashboard for Cosmos-based Blockchains.",
-      "techStack": [
-        "typescript",
-        "next-js",
-        "react-query",
-        "cosmjs"
-      ],
-      "tags": [
-        "personal-project",
-        "web3",
-        "cosmos"
-      ],
+      "techStack": ["typescript", "next-js", "react-query", "cosmjs"],
+      "tags": ["personal-project", "web3", "cosmos"],
       "link": {
         "discriminant": true,
         "value": {
@@ -201,11 +152,7 @@
         "sanity-headless-cms",
         "zustand"
       ],
-      "tags": [
-        "strangelove",
-        "web3",
-        "marketing-site"
-      ],
+      "tags": ["strangelove", "web3", "marketing-site"],
       "link": {
         "discriminant": true,
         "value": {
@@ -218,16 +165,8 @@
       "previewUrl": "/assets/projects/entries/9/previewUrl.png",
       "name": "Bloomberg Global Coal Countdown",
       "subtitle": "Data visualization site for tracking coal around the world",
-      "techStack": [
-        "nivo",
-        "next-js",
-        "map-box",
-        "chakra-ui"
-      ],
-      "tags": [
-        "zero-one-group",
-        "data-visualization-site"
-      ],
+      "techStack": ["nivo", "next-js", "map-box", "chakra-ui"],
+      "tags": ["zero-one-group", "data-visualization-site"],
       "link": {
         "discriminant": true,
         "value": {
@@ -240,20 +179,57 @@
       "previewUrl": "/assets/projects/entries/10/previewUrl.png",
       "name": "SurabayaJS",
       "subtitle": "SurabayaJS Community website, SurabayaJS is a user group based in Surabaya, Indonesia",
-      "techStack": [
-        "chakra-ui",
-        "next-js",
-        "contentful-headless-cms"
-      ],
-      "tags": [
-        "community-project",
-        "marketing-site"
-      ],
+      "techStack": ["chakra-ui", "next-js", "contentful-headless-cms"],
+      "tags": ["community-project", "marketing-site"],
       "link": {
         "discriminant": true,
         "value": {
           "href": "https://github.com/surabayajs/surabayajs.org",
           "label": "GitHub"
+        }
+      }
+    },
+
+    {
+      "previewUrl": "/assets/projects/entries/14/previewUrl.jpg",
+      "name": "Cosmwrap",
+      "subtitle": "Browser-based decoder that turns Cosmos tx hashes, raw bytes, protobuf Any values, and query responses into readable JSON — with a read-only MCP server for coding agents.",
+      "techStack": [
+        "next-js",
+        "typescript",
+        "tailwind-css",
+        "shadcn-ui",
+        "protobuf",
+        "model-context-protocol",
+        "vercel"
+      ],
+      "tags": ["personal-project", "web3", "cosmos"],
+      "link": {
+        "discriminant": true,
+        "value": {
+          "href": "https://cosmwrap.joshuanatanielm.com/",
+          "label": "App"
+        }
+      }
+    },
+    {
+      "previewUrl": "/assets/projects/entries/15/previewUrl.jpg",
+      "name": "gmapstogpx",
+      "subtitle": "Turns a Google Maps directions link into a bike-ready GPX file with elevation, re-planned on OpenStreetMap roads for your bike computer.",
+      "techStack": [
+        "next-js",
+        "typescript",
+        "tailwind-css",
+        "shadcn-ui",
+        "maplibre-gl",
+        "vercel"
+      ],
+      "tags": ["personal-project"],
+      "link": {
+        "discriminant": true,
+        "value": {
+          "href": "https://gmapstogpx.joshuanatanielm.com/",
+          "label": "App"
         }
       }
     },
@@ -269,11 +245,7 @@
         "zustand",
         "expo"
       ],
-      "tags": [
-        "elogram",
-        "ios",
-        "android"
-      ],
+      "tags": ["elogram", "ios", "android"],
       "link": {
         "discriminant": true,
         "value": {
@@ -285,18 +257,8 @@
     {
       "name": "Sync Chain Dashboard",
       "subtitle": "Dashboard for Registration and Listings for Sync Chain",
-      "techStack": [
-        "cosmjs",
-        "next-js",
-        "telescope",
-        "cosmos-kit",
-        "radix-ui"
-      ],
-      "tags": [
-        "skip-protocol",
-        "web3",
-        "cosmos"
-      ],
+      "techStack": ["cosmjs", "next-js", "telescope", "cosmos-kit", "radix-ui"],
+      "tags": ["skip-protocol", "web3", "cosmos"],
       "link": {
         "discriminant": false
       }
@@ -311,10 +273,7 @@
         "zustand",
         "apigee-api-management"
       ],
-      "tags": [
-        "strangelove",
-        "web3"
-      ],
+      "tags": ["strangelove", "web3"],
       "link": {
         "discriminant": false
       }
